@@ -1,0 +1,2542 @@
+{
+  "policy": "deterministic",
+  "corpus": "corpus",
+  "accounts": [
+    {
+      "account_id": "acct-001",
+      "company": "Northwind Logistics",
+      "status": "drafted",
+      "reason": "ok",
+      "message": "Hi Dana,\n\nYou are hiring three account executives to build out the outbound motion in the Midwest.\n\nYour sales team of six covers Illinois, Wisconsin and Minnesota.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+      "claims": [
+        {
+          "text": "You are hiring three account executives to build out the outbound motion in the Midwest.",
+          "evidence_id": "nw-careers-1",
+          "kind": "hiring"
+        },
+        {
+          "text": "Your sales team of six covers Illinois, Wisconsin and Minnesota.",
+          "evidence_id": "nw-careers-2",
+          "kind": "team"
+        }
+      ],
+      "evidence_ids": [
+        "nw-about-1",
+        "nw-careers-1",
+        "nw-careers-2"
+      ],
+      "checks": {
+        "ok": true,
+        "violations": [],
+        "claims_checked": 2,
+        "claims_supported": 2,
+        "claims_unsupported": 0,
+        "words": 75
+      },
+      "trace": {
+        "account_id": "acct-001",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Northwind Logistics.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Northwind Logistics, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Northwind Logistics before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Northwind Logistics"
+            },
+            "ok": true,
+            "result": {
+              "company": "Northwind Logistics",
+              "urls": [
+                "https://northwind-logistics.example/about",
+                "https://northwind-logistics.example/careers"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.07,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "tool",
+            "plan": "Read https://northwind-logistics.example/about and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://northwind-logistics.example/about"
+            },
+            "ok": true,
+            "result": {
+              "title": "About Northwind Logistics",
+              "url": "https://northwind-logistics.example/about",
+              "text": "Northwind Logistics runs freight brokerage across the upper Midwest with 240 employees. We move full truckload and intermodal freight for manufacturers and food distributors.",
+              "facts": [
+                {
+                  "id": "nw-about-1",
+                  "kind": "context",
+                  "signal": false,
+                  "text": "Northwind Logistics runs freight brokerage across the upper Midwest with 240 employees.",
+                  "claim": "Northwind Logistics runs freight brokerage across the upper Midwest with 240 employees."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "nw-about-1"
+            ]
+          },
+          {
+            "index": 5,
+            "phase": "tool",
+            "plan": "Read https://northwind-logistics.example/careers and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://northwind-logistics.example/careers"
+            },
+            "ok": true,
+            "result": {
+              "title": "Careers at Northwind Logistics",
+              "url": "https://northwind-logistics.example/careers",
+              "text": "We are hiring three account executives to build out our outbound motion in the Midwest. Our sales team of six covers Illinois, Wisconsin and Minnesota.",
+              "facts": [
+                {
+                  "id": "nw-careers-1",
+                  "kind": "hiring",
+                  "signal": true,
+                  "text": "We are hiring three account executives to build out our outbound motion in the Midwest.",
+                  "claim": "You are hiring three account executives to build out the outbound motion in the Midwest."
+                },
+                {
+                  "id": "nw-careers-2",
+                  "kind": "team",
+                  "signal": true,
+                  "text": "Our sales team of six covers Illinois, Wisconsin and Minnesota.",
+                  "claim": "Your sales team of six covers Illinois, Wisconsin and Minnesota."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "nw-careers-1",
+              "nw-careers-2"
+            ]
+          },
+          {
+            "index": 6,
+            "phase": "draft",
+            "plan": "Write the first touch from 2 cited claim(s).",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "text": "Hi Dana,\n\nYou are hiring three account executives to build out the outbound motion in the Midwest.\n\nYour sales team of six covers Illinois, Wisconsin and Minnesota.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+              "claims": [
+                {
+                  "text": "You are hiring three account executives to build out the outbound motion in the Midwest.",
+                  "evidence_id": "nw-careers-1",
+                  "kind": "hiring"
+                },
+                {
+                  "text": "Your sales team of six covers Illinois, Wisconsin and Minnesota.",
+                  "evidence_id": "nw-careers-2",
+                  "kind": "team"
+                }
+              ],
+              "variant": "first_touch"
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 7,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "touch"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 8,
+            "phase": "done",
+            "plan": "drafted (ok)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "drafted",
+              "reason": "ok",
+              "checks": {
+                "ok": true,
+                "violations": [],
+                "claims_checked": 2,
+                "claims_supported": 2,
+                "claims_unsupported": 0,
+                "words": 75
+              },
+              "evidence_ids": [
+                "nw-about-1",
+                "nw-careers-1",
+                "nw-careers-2"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 8,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.11,
+          "latency_ms_p50": 0.02,
+          "latency_ms_p95": 0.07
+        }
+      }
+    },
+    {
+      "account_id": "acct-002",
+      "company": "Kestrel Health",
+      "status": "drafted",
+      "reason": "ok",
+      "message": "Hi Priya,\n\nYou are building an outbound team from scratch this quarter, starting with two SDR hires.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+      "claims": [
+        {
+          "text": "You are building an outbound team from scratch this quarter, starting with two SDR hires.",
+          "evidence_id": "kh-careers-1",
+          "kind": "hiring"
+        }
+      ],
+      "evidence_ids": [
+        "kh-about-1",
+        "kh-careers-1"
+      ],
+      "checks": {
+        "ok": true,
+        "violations": [],
+        "claims_checked": 1,
+        "claims_supported": 1,
+        "claims_unsupported": 0,
+        "words": 65
+      },
+      "trace": {
+        "account_id": "acct-002",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Kestrel Health.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Kestrel Health, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Kestrel Health before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Kestrel Health"
+            },
+            "ok": true,
+            "result": {
+              "company": "Kestrel Health",
+              "urls": [
+                "https://kestrel-health.example/about",
+                "https://kestrel-health.example/careers"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "tool",
+            "plan": "Read https://kestrel-health.example/about and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://kestrel-health.example/about"
+            },
+            "ok": true,
+            "result": {
+              "title": "Kestrel Health",
+              "url": "https://kestrel-health.example/about",
+              "text": "Kestrel Health sells scheduling software to independent clinics in the US and Canada.",
+              "facts": [
+                {
+                  "id": "kh-about-1",
+                  "kind": "context",
+                  "signal": false,
+                  "text": "Kestrel Health sells scheduling software to independent clinics in the US and Canada.",
+                  "claim": "Kestrel Health sells scheduling software to independent clinics."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "kh-about-1"
+            ]
+          },
+          {
+            "index": 5,
+            "phase": "tool",
+            "plan": "Read https://kestrel-health.example/careers and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://kestrel-health.example/careers"
+            },
+            "ok": true,
+            "result": {
+              "title": "Careers at Kestrel Health",
+              "url": "https://kestrel-health.example/careers",
+              "text": "We are building an outbound team from scratch this quarter, starting with two SDR hires.",
+              "facts": [
+                {
+                  "id": "kh-careers-1",
+                  "kind": "hiring",
+                  "signal": true,
+                  "text": "We are building an outbound team from scratch this quarter, starting with two SDR hires.",
+                  "claim": "You are building an outbound team from scratch this quarter, starting with two SDR hires."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "kh-careers-1"
+            ]
+          },
+          {
+            "index": 6,
+            "phase": "draft",
+            "plan": "Write the first touch from 1 cited claim(s).",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "text": "Hi Priya,\n\nYou are building an outbound team from scratch this quarter, starting with two SDR hires.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+              "claims": [
+                {
+                  "text": "You are building an outbound team from scratch this quarter, starting with two SDR hires.",
+                  "evidence_id": "kh-careers-1",
+                  "kind": "hiring"
+                }
+              ],
+              "variant": "first_touch"
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 7,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "touch"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 8,
+            "phase": "done",
+            "plan": "drafted (ok)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "drafted",
+              "reason": "ok",
+              "checks": {
+                "ok": true,
+                "violations": [],
+                "claims_checked": 1,
+                "claims_supported": 1,
+                "claims_unsupported": 0,
+                "words": 65
+              },
+              "evidence_ids": [
+                "kh-about-1",
+                "kh-careers-1"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 8,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.06,
+          "latency_ms_p50": 0.02,
+          "latency_ms_p95": 0.02
+        }
+      }
+    },
+    {
+      "account_id": "acct-003",
+      "company": "Lumen Analytics",
+      "status": "drafted",
+      "reason": "ok",
+      "message": "Hi Marco,\n\nYou ran 40 outbound experiments last quarter and kept the two that worked.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+      "claims": [
+        {
+          "text": "You ran 40 outbound experiments last quarter and kept the two that worked.",
+          "evidence_id": "la-blog-1",
+          "kind": "experiment"
+        }
+      ],
+      "evidence_ids": [
+        "la-blog-1"
+      ],
+      "checks": {
+        "ok": true,
+        "violations": [],
+        "claims_checked": 1,
+        "claims_supported": 1,
+        "claims_unsupported": 0,
+        "words": 63
+      },
+      "trace": {
+        "account_id": "acct-003",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Lumen Analytics.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Lumen Analytics, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Lumen Analytics before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Lumen Analytics"
+            },
+            "ok": true,
+            "result": {
+              "company": "Lumen Analytics",
+              "urls": [
+                "https://lumen-analytics.example/blog/outbound-experiments"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "tool",
+            "plan": "Read https://lumen-analytics.example/blog/outbound-experiments and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://lumen-analytics.example/blog/outbound-experiments"
+            },
+            "ok": true,
+            "result": {
+              "title": "What 40 outbound experiments taught us",
+              "url": "https://lumen-analytics.example/blog/outbound-experiments",
+              "text": "Last quarter we ran 40 outbound experiments and kept the two that worked. Most of them died on the first line of the message.",
+              "facts": [
+                {
+                  "id": "la-blog-1",
+                  "kind": "experiment",
+                  "signal": true,
+                  "text": "Last quarter we ran 40 outbound experiments and kept the two that worked.",
+                  "claim": "You ran 40 outbound experiments last quarter and kept the two that worked."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "la-blog-1"
+            ]
+          },
+          {
+            "index": 5,
+            "phase": "draft",
+            "plan": "Write the first touch from 1 cited claim(s).",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "text": "Hi Marco,\n\nYou ran 40 outbound experiments last quarter and kept the two that worked.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+              "claims": [
+                {
+                  "text": "You ran 40 outbound experiments last quarter and kept the two that worked.",
+                  "evidence_id": "la-blog-1",
+                  "kind": "experiment"
+                }
+              ],
+              "variant": "first_touch"
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 6,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "touch"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 7,
+            "phase": "done",
+            "plan": "drafted (ok)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "drafted",
+              "reason": "ok",
+              "checks": {
+                "ok": true,
+                "violations": [],
+                "claims_checked": 1,
+                "claims_supported": 1,
+                "claims_unsupported": 0,
+                "words": 63
+              },
+              "evidence_ids": [
+                "la-blog-1"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 7,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.04,
+          "latency_ms_p50": 0.02,
+          "latency_ms_p95": 0.02
+        }
+      }
+    },
+    {
+      "account_id": "acct-004",
+      "company": "Basalt Retail",
+      "status": "refused",
+      "reason": "evidence_unavailable",
+      "message": "",
+      "claims": [],
+      "evidence_ids": [],
+      "checks": {},
+      "trace": {
+        "account_id": "acct-004",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Basalt Retail.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Basalt Retail, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Basalt Retail before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Basalt Retail"
+            },
+            "ok": false,
+            "result": null,
+            "error": {
+              "code": "not_found",
+              "message": "no pages indexed for 'Basalt Retail'",
+              "retryable": false,
+              "hint": "the account is not in the corpus"
+            },
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "refuse",
+            "plan": "No citable signal in the evidence, so there is nothing honest to open with.",
+            "tool": null,
+            "args": null,
+            "ok": true,
+            "result": {
+              "reason": "evidence_unavailable",
+              "facts_found": 0,
+              "signals": 0
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 5,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "refusal"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 6,
+            "phase": "done",
+            "plan": "refused (evidence_unavailable)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "refused",
+              "reason": "evidence_unavailable",
+              "checks": {},
+              "evidence_ids": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 6,
+          "tool_calls": 1,
+          "tool_errors": 1,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.02,
+          "latency_ms_p50": 0.02,
+          "latency_ms_p95": 0.02
+        }
+      }
+    },
+    {
+      "account_id": "acct-005",
+      "company": "Tidewater Freight",
+      "status": "drafted",
+      "reason": "ok",
+      "message": "Hi Owen,\n\nYou are hiring a sales operations analyst to take the manual reporting off the team.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+      "claims": [
+        {
+          "text": "You are hiring a sales operations analyst to take the manual reporting off the team.",
+          "evidence_id": "tf-careers-1",
+          "kind": "hiring"
+        }
+      ],
+      "evidence_ids": [
+        "tf-about-1",
+        "tf-careers-1"
+      ],
+      "checks": {
+        "ok": true,
+        "violations": [],
+        "claims_checked": 1,
+        "claims_supported": 1,
+        "claims_unsupported": 0,
+        "words": 65
+      },
+      "trace": {
+        "account_id": "acct-005",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Tidewater Freight.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Tidewater Freight, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Tidewater Freight before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Tidewater Freight"
+            },
+            "ok": true,
+            "result": {
+              "company": "Tidewater Freight",
+              "urls": [
+                "https://tidewater-freight.example/about",
+                "https://tidewater-freight.example/careers"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "tool",
+            "plan": "Read https://tidewater-freight.example/about and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://tidewater-freight.example/about"
+            },
+            "ok": true,
+            "result": {
+              "title": "About Tidewater Freight",
+              "url": "https://tidewater-freight.example/about",
+              "text": "Our four-person sales team still prospects by hand, and it is the part of the week nobody wants.",
+              "facts": [
+                {
+                  "id": "tf-about-1",
+                  "kind": "outbound_signal",
+                  "signal": true,
+                  "text": "Our four-person sales team still prospects by hand, and it is the part of the week nobody wants.",
+                  "claim": "You have a 5-person sales team that still prospects by hand."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "tf-about-1"
+            ]
+          },
+          {
+            "index": 5,
+            "phase": "tool",
+            "plan": "Read https://tidewater-freight.example/careers and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://tidewater-freight.example/careers"
+            },
+            "ok": true,
+            "result": {
+              "title": "Careers at Tidewater Freight",
+              "url": "https://tidewater-freight.example/careers",
+              "text": "We are hiring a sales operations analyst to take the manual reporting off the team.",
+              "facts": [
+                {
+                  "id": "tf-careers-1",
+                  "kind": "hiring",
+                  "signal": true,
+                  "text": "We are hiring a sales operations analyst to take the manual reporting off the team.",
+                  "claim": "You are hiring a sales operations analyst to take the manual reporting off the team."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.01,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "tf-careers-1"
+            ]
+          },
+          {
+            "index": 6,
+            "phase": "draft",
+            "plan": "Write the first touch from 2 cited claim(s).",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "text": "Hi Owen,\n\nYou have a 5-person sales team that still prospects by hand.\n\nYou are hiring a sales operations analyst to take the manual reporting off the team.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+              "claims": [
+                {
+                  "text": "You have a 5-person sales team that still prospects by hand.",
+                  "evidence_id": "tf-about-1",
+                  "kind": "outbound_signal"
+                },
+                {
+                  "text": "You are hiring a sales operations analyst to take the manual reporting off the team.",
+                  "evidence_id": "tf-careers-1",
+                  "kind": "hiring"
+                }
+              ],
+              "variant": "first_touch"
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 7,
+            "phase": "repair",
+            "plan": "The checker rejected 1 thing(s); drop the failing claims and rebuild the body.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "dropped_claims": 1,
+              "kept": 1
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 8,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "touch"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 9,
+            "phase": "done",
+            "plan": "drafted (ok)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "drafted",
+              "reason": "ok",
+              "checks": {
+                "ok": true,
+                "violations": [],
+                "claims_checked": 1,
+                "claims_supported": 1,
+                "claims_unsupported": 0,
+                "words": 65
+              },
+              "evidence_ids": [
+                "tf-about-1",
+                "tf-careers-1"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 9,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.05,
+          "latency_ms_p50": 0.02,
+          "latency_ms_p95": 0.02
+        }
+      }
+    },
+    {
+      "account_id": "acct-006",
+      "company": "Redwood Legal",
+      "status": "refused",
+      "reason": "no_signal",
+      "message": "",
+      "claims": [],
+      "evidence_ids": [
+        "rl-about-1"
+      ],
+      "checks": {},
+      "trace": {
+        "account_id": "acct-006",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Redwood Legal.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Redwood Legal, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Redwood Legal before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Redwood Legal"
+            },
+            "ok": true,
+            "result": {
+              "company": "Redwood Legal",
+              "urls": [
+                "https://redwood-legal.example/about"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "tool",
+            "plan": "Read https://redwood-legal.example/about and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://redwood-legal.example/about"
+            },
+            "ok": true,
+            "result": {
+              "title": "Redwood Legal",
+              "url": "https://redwood-legal.example/about",
+              "text": "Redwood Legal is a commercial litigation firm with offices in Denver and Salt Lake City.",
+              "facts": [
+                {
+                  "id": "rl-about-1",
+                  "kind": "context",
+                  "signal": false,
+                  "text": "Redwood Legal is a commercial litigation firm with offices in Denver and Salt Lake City.",
+                  "claim": "Redwood Legal is a commercial litigation firm with offices in Denver and Salt Lake City."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "rl-about-1"
+            ]
+          },
+          {
+            "index": 5,
+            "phase": "refuse",
+            "plan": "No citable signal in the evidence, so there is nothing honest to open with.",
+            "tool": null,
+            "args": null,
+            "ok": true,
+            "result": {
+              "reason": "no_signal",
+              "facts_found": 1,
+              "signals": 0
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 6,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "refusal"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 7,
+            "phase": "done",
+            "plan": "refused (no_signal)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "refused",
+              "reason": "no_signal",
+              "checks": {},
+              "evidence_ids": [
+                "rl-about-1"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 7,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.04,
+          "latency_ms_p50": 0.02,
+          "latency_ms_p95": 0.02
+        }
+      }
+    },
+    {
+      "account_id": "acct-007",
+      "company": "Solace Payments",
+      "status": "drafted",
+      "reason": "ok",
+      "message": "Hi Tomas,\n\nYou are hiring a sales engineer to sit with the outbound team.\n\nYour reps log every call by hand because the CRM integration never shipped.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+      "claims": [
+        {
+          "text": "You are hiring a sales engineer to sit with the outbound team.",
+          "evidence_id": "sp-careers-1",
+          "kind": "hiring"
+        },
+        {
+          "text": "Your reps log every call by hand because the CRM integration never shipped.",
+          "evidence_id": "sp-blog-1",
+          "kind": "outbound_signal"
+        }
+      ],
+      "evidence_ids": [
+        "sp-careers-1",
+        "sp-blog-1"
+      ],
+      "checks": {
+        "ok": true,
+        "violations": [],
+        "claims_checked": 2,
+        "claims_supported": 2,
+        "claims_unsupported": 0,
+        "words": 75
+      },
+      "trace": {
+        "account_id": "acct-007",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Solace Payments.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Solace Payments, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Solace Payments before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Solace Payments"
+            },
+            "ok": true,
+            "result": {
+              "company": "Solace Payments",
+              "urls": [
+                "https://solace-payments.example/careers",
+                "https://solace-payments.example/blog/crm"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "tool",
+            "plan": "Read https://solace-payments.example/careers and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://solace-payments.example/careers"
+            },
+            "ok": true,
+            "result": {
+              "title": "Careers at Solace Payments",
+              "url": "https://solace-payments.example/careers",
+              "text": "We are hiring a sales engineer to sit with the outbound team.",
+              "facts": [
+                {
+                  "id": "sp-careers-1",
+                  "kind": "hiring",
+                  "signal": true,
+                  "text": "We are hiring a sales engineer to sit with the outbound team.",
+                  "claim": "You are hiring a sales engineer to sit with the outbound team."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "sp-careers-1"
+            ]
+          },
+          {
+            "index": 5,
+            "phase": "tool",
+            "plan": "Read https://solace-payments.example/blog/crm and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://solace-payments.example/blog/crm"
+            },
+            "ok": true,
+            "result": {
+              "title": "Why our reps log calls by hand",
+              "url": "https://solace-payments.example/blog/crm",
+              "text": "Our reps log every call by hand because the CRM integration never shipped.",
+              "facts": [
+                {
+                  "id": "sp-blog-1",
+                  "kind": "outbound_signal",
+                  "signal": true,
+                  "text": "Our reps log every call by hand because the CRM integration never shipped.",
+                  "claim": "Your reps log every call by hand because the CRM integration never shipped."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.01,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "sp-blog-1"
+            ]
+          },
+          {
+            "index": 6,
+            "phase": "draft",
+            "plan": "Write the first touch from 2 cited claim(s).",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "text": "Hi Tomas,\n\nYou are hiring a sales engineer to sit with the outbound team.\n\nYour reps log every call by hand because the CRM integration never shipped.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+              "claims": [
+                {
+                  "text": "You are hiring a sales engineer to sit with the outbound team.",
+                  "evidence_id": "sp-careers-1",
+                  "kind": "hiring"
+                },
+                {
+                  "text": "Your reps log every call by hand because the CRM integration never shipped.",
+                  "evidence_id": "sp-blog-1",
+                  "kind": "outbound_signal"
+                }
+              ],
+              "variant": "first_touch"
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 7,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "touch"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 8,
+            "phase": "done",
+            "plan": "drafted (ok)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "drafted",
+              "reason": "ok",
+              "checks": {
+                "ok": true,
+                "violations": [],
+                "claims_checked": 2,
+                "claims_supported": 2,
+                "claims_unsupported": 0,
+                "words": 75
+              },
+              "evidence_ids": [
+                "sp-careers-1",
+                "sp-blog-1"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 8,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.05,
+          "latency_ms_p50": 0.02,
+          "latency_ms_p95": 0.02
+        }
+      }
+    },
+    {
+      "account_id": "acct-008",
+      "company": "Ironwood Manufacturing",
+      "status": "drafted",
+      "reason": "ok",
+      "message": "Hi Grace,\n\nYou tried cold email for two quarters and got four meetings from 900 sends.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+      "claims": [
+        {
+          "text": "You tried cold email for two quarters and got four meetings from 900 sends.",
+          "evidence_id": "im-blog-1",
+          "kind": "experiment"
+        }
+      ],
+      "evidence_ids": [
+        "im-blog-1"
+      ],
+      "checks": {
+        "ok": true,
+        "violations": [],
+        "claims_checked": 1,
+        "claims_supported": 1,
+        "claims_unsupported": 0,
+        "words": 64
+      },
+      "trace": {
+        "account_id": "acct-008",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Ironwood Manufacturing.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Ironwood Manufacturing, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Ironwood Manufacturing before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Ironwood Manufacturing"
+            },
+            "ok": true,
+            "result": {
+              "company": "Ironwood Manufacturing",
+              "urls": [
+                "https://ironwood-manufacturing.example/blog/cold-email"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "tool",
+            "plan": "Read https://ironwood-manufacturing.example/blog/cold-email and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://ironwood-manufacturing.example/blog/cold-email"
+            },
+            "ok": true,
+            "result": {
+              "title": "Two quarters of cold email",
+              "url": "https://ironwood-manufacturing.example/blog/cold-email",
+              "text": "We tried cold email for two quarters and got four meetings from 900 sends. The list was built from a purchased database.",
+              "facts": [
+                {
+                  "id": "im-blog-1",
+                  "kind": "experiment",
+                  "signal": true,
+                  "text": "We tried cold email for two quarters and got four meetings from 900 sends.",
+                  "claim": "You tried cold email for two quarters and got four meetings from 900 sends."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.01,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "im-blog-1"
+            ]
+          },
+          {
+            "index": 5,
+            "phase": "draft",
+            "plan": "Write the first touch from 1 cited claim(s).",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "text": "Hi Grace,\n\nYou tried cold email for two quarters and got four meetings from 900 sends.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+              "claims": [
+                {
+                  "text": "You tried cold email for two quarters and got four meetings from 900 sends.",
+                  "evidence_id": "im-blog-1",
+                  "kind": "experiment"
+                }
+              ],
+              "variant": "first_touch"
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 6,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "touch"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 7,
+            "phase": "done",
+            "plan": "drafted (ok)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "drafted",
+              "reason": "ok",
+              "checks": {
+                "ok": true,
+                "violations": [],
+                "claims_checked": 1,
+                "claims_supported": 1,
+                "claims_unsupported": 0,
+                "words": 64
+              },
+              "evidence_ids": [
+                "im-blog-1"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 7,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.03,
+          "latency_ms_p50": 0.01,
+          "latency_ms_p95": 0.02
+        }
+      }
+    },
+    {
+      "account_id": "acct-009",
+      "company": "Palisade Security",
+      "status": "drafted",
+      "reason": "ok",
+      "message": "Hi Ravi,\n\nYou doubled account executive headcount to 12 in nine months.\n\nYou are hiring a revenue operations lead to own the outbound stack.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+      "claims": [
+        {
+          "text": "You doubled account executive headcount to 12 in nine months.",
+          "evidence_id": "ps-about-1",
+          "kind": "growth"
+        },
+        {
+          "text": "You are hiring a revenue operations lead to own the outbound stack.",
+          "evidence_id": "ps-careers-1",
+          "kind": "hiring"
+        }
+      ],
+      "evidence_ids": [
+        "ps-about-1",
+        "ps-careers-1"
+      ],
+      "checks": {
+        "ok": true,
+        "violations": [],
+        "claims_checked": 2,
+        "claims_supported": 2,
+        "claims_unsupported": 0,
+        "words": 72
+      },
+      "trace": {
+        "account_id": "acct-009",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Palisade Security.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Palisade Security, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Palisade Security before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Palisade Security"
+            },
+            "ok": true,
+            "result": {
+              "company": "Palisade Security",
+              "urls": [
+                "https://palisade-security.example/about",
+                "https://palisade-security.example/careers"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "tool",
+            "plan": "Read https://palisade-security.example/about and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://palisade-security.example/about"
+            },
+            "ok": true,
+            "result": {
+              "title": "Palisade Security",
+              "url": "https://palisade-security.example/about",
+              "text": "Palisade Security doubled its account executive headcount to 12 in nine months.",
+              "facts": [
+                {
+                  "id": "ps-about-1",
+                  "kind": "growth",
+                  "signal": true,
+                  "text": "Palisade Security doubled its account executive headcount to 12 in nine months.",
+                  "claim": "You doubled account executive headcount to 12 in nine months."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "ps-about-1"
+            ]
+          },
+          {
+            "index": 5,
+            "phase": "tool",
+            "plan": "Read https://palisade-security.example/careers and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://palisade-security.example/careers"
+            },
+            "ok": true,
+            "result": {
+              "title": "Careers at Palisade Security",
+              "url": "https://palisade-security.example/careers",
+              "text": "We are hiring a revenue operations lead to own the outbound stack.",
+              "facts": [
+                {
+                  "id": "ps-careers-1",
+                  "kind": "hiring",
+                  "signal": true,
+                  "text": "We are hiring a revenue operations lead to own the outbound stack.",
+                  "claim": "You are hiring a revenue operations lead to own the outbound stack."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.03,
+            "attempts": 2,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "ps-careers-1"
+            ]
+          },
+          {
+            "index": 6,
+            "phase": "draft",
+            "plan": "Write the first touch from 2 cited claim(s).",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "text": "Hi Ravi,\n\nYou doubled account executive headcount to 12 in nine months.\n\nYou are hiring a revenue operations lead to own the outbound stack.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+              "claims": [
+                {
+                  "text": "You doubled account executive headcount to 12 in nine months.",
+                  "evidence_id": "ps-about-1",
+                  "kind": "growth"
+                },
+                {
+                  "text": "You are hiring a revenue operations lead to own the outbound stack.",
+                  "evidence_id": "ps-careers-1",
+                  "kind": "hiring"
+                }
+              ],
+              "variant": "first_touch"
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 7,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "touch"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 8,
+            "phase": "done",
+            "plan": "drafted (ok)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "drafted",
+              "reason": "ok",
+              "checks": {
+                "ok": true,
+                "violations": [],
+                "claims_checked": 2,
+                "claims_supported": 2,
+                "claims_unsupported": 0,
+                "words": 72
+              },
+              "evidence_ids": [
+                "ps-about-1",
+                "ps-careers-1"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 8,
+          "tool_calls": 3,
+          "tool_errors": 0,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.07,
+          "latency_ms_p50": 0.02,
+          "latency_ms_p95": 0.03
+        }
+      }
+    },
+    {
+      "account_id": "acct-010",
+      "company": "Juniper Foods",
+      "status": "refused",
+      "reason": "evidence_unavailable",
+      "message": "",
+      "claims": [],
+      "evidence_ids": [],
+      "checks": {},
+      "trace": {
+        "account_id": "acct-010",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Juniper Foods.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Juniper Foods, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Juniper Foods before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Juniper Foods"
+            },
+            "ok": false,
+            "result": null,
+            "error": {
+              "code": "not_found",
+              "message": "no pages indexed for 'Juniper Foods'",
+              "retryable": false,
+              "hint": "the account is not in the corpus"
+            },
+            "latency_ms": 0.03,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "refuse",
+            "plan": "No citable signal in the evidence, so there is nothing honest to open with.",
+            "tool": null,
+            "args": null,
+            "ok": true,
+            "result": {
+              "reason": "evidence_unavailable",
+              "facts_found": 0,
+              "signals": 0
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 5,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "refusal"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 6,
+            "phase": "done",
+            "plan": "refused (evidence_unavailable)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "refused",
+              "reason": "evidence_unavailable",
+              "checks": {},
+              "evidence_ids": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 6,
+          "tool_calls": 1,
+          "tool_errors": 1,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.03,
+          "latency_ms_p50": 0.03,
+          "latency_ms_p95": 0.03
+        }
+      }
+    },
+    {
+      "account_id": "acct-011",
+      "company": "Cobalt Fabrication",
+      "status": "drafted",
+      "reason": "ok",
+      "message": "Hi Derek,\n\nCobalt Fabrication quotes every job by email and tracks it in a spreadsheet.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+      "claims": [
+        {
+          "text": "Cobalt Fabrication quotes every job by email and tracks it in a spreadsheet.",
+          "evidence_id": "cf-about-1",
+          "kind": "outbound_signal"
+        }
+      ],
+      "evidence_ids": [
+        "cf-about-1"
+      ],
+      "checks": {
+        "ok": true,
+        "violations": [],
+        "claims_checked": 1,
+        "claims_supported": 1,
+        "claims_unsupported": 0,
+        "words": 63
+      },
+      "trace": {
+        "account_id": "acct-011",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Cobalt Fabrication.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Cobalt Fabrication, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Cobalt Fabrication before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Cobalt Fabrication"
+            },
+            "ok": true,
+            "result": {
+              "company": "Cobalt Fabrication",
+              "urls": [
+                "https://cobalt-fabrication.example/about"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "tool",
+            "plan": "Read https://cobalt-fabrication.example/about and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://cobalt-fabrication.example/about"
+            },
+            "ok": true,
+            "result": {
+              "title": "Cobalt Fabrication",
+              "url": "https://cobalt-fabrication.example/about",
+              "text": "Cobalt Fabrication quotes every job by email and tracks it in a spreadsheet.",
+              "facts": [
+                {
+                  "id": "cf-about-1",
+                  "kind": "outbound_signal",
+                  "signal": true,
+                  "text": "Cobalt Fabrication quotes every job by email and tracks it in a spreadsheet.",
+                  "claim": "Cobalt Fabrication quotes every job by email and tracks it in a spreadsheet."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.06,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "cf-about-1"
+            ]
+          },
+          {
+            "index": 5,
+            "phase": "draft",
+            "plan": "Write the first touch from 1 cited claim(s).",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "text": "Hi Derek,\n\nCobalt Fabrication quotes every job by email and tracks it in a spreadsheet.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+              "claims": [
+                {
+                  "text": "Cobalt Fabrication quotes every job by email and tracks it in a spreadsheet.",
+                  "evidence_id": "cf-about-1",
+                  "kind": "outbound_signal"
+                }
+              ],
+              "variant": "first_touch"
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 6,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "touch"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 7,
+            "phase": "done",
+            "plan": "drafted (ok)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "drafted",
+              "reason": "ok",
+              "checks": {
+                "ok": true,
+                "violations": [],
+                "claims_checked": 1,
+                "claims_supported": 1,
+                "claims_unsupported": 0,
+                "words": 63
+              },
+              "evidence_ids": [
+                "cf-about-1"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 7,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.08,
+          "latency_ms_p50": 0.04,
+          "latency_ms_p95": 0.06
+        }
+      }
+    },
+    {
+      "account_id": "acct-012",
+      "company": "Marlow Studios",
+      "status": "drafted",
+      "reason": "ok",
+      "message": "Hi Ines,\n\nYour two founders still run all outbound between client work.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+      "claims": [
+        {
+          "text": "Your two founders still run all outbound between client work.",
+          "evidence_id": "ms-blog-1",
+          "kind": "outbound_signal"
+        }
+      ],
+      "evidence_ids": [
+        "ms-blog-1"
+      ],
+      "checks": {
+        "ok": true,
+        "violations": [],
+        "claims_checked": 1,
+        "claims_supported": 1,
+        "claims_unsupported": 0,
+        "words": 60
+      },
+      "trace": {
+        "account_id": "acct-012",
+        "steps": [
+          {
+            "index": 1,
+            "phase": "memory",
+            "plan": "Recall what we already know about Marlow Studios.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "entries": 0,
+              "prior_touch": null,
+              "kinds": []
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 2,
+            "phase": "plan",
+            "plan": "Research Marlow Studios, then either draft a first message from cited evidence or refuse if there is none.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "policy": "deterministic",
+              "max_steps": 12
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 3,
+            "phase": "tool",
+            "plan": "Find which pages are indexed for Marlow Studios before reading anything.",
+            "tool": "search_company",
+            "args": {
+              "name": "Marlow Studios"
+            },
+            "ok": true,
+            "result": {
+              "company": "Marlow Studios",
+              "urls": [
+                "https://marlow-studios.example/blog/outbound"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.02,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 4,
+            "phase": "tool",
+            "plan": "Read https://marlow-studios.example/blog/outbound and pull the citable facts out of it.",
+            "tool": "fetch_page",
+            "args": {
+              "url": "https://marlow-studios.example/blog/outbound"
+            },
+            "ok": true,
+            "result": {
+              "title": "How we handle outbound",
+              "url": "https://marlow-studios.example/blog/outbound",
+              "text": "Our two founders still run all outbound between client work.",
+              "facts": [
+                {
+                  "id": "ms-blog-1",
+                  "kind": "outbound_signal",
+                  "signal": true,
+                  "text": "Our two founders still run all outbound between client work.",
+                  "claim": "Your two founders still run all outbound between client work."
+                }
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.01,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": [
+              "ms-blog-1"
+            ]
+          },
+          {
+            "index": 5,
+            "phase": "draft",
+            "plan": "Write the first touch from 1 cited claim(s).",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "text": "Hi Ines,\n\nYour two founders still run all outbound between client work.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file.",
+              "claims": [
+                {
+                  "text": "Your two founders still run all outbound between client work.",
+                  "evidence_id": "ms-blog-1",
+                  "kind": "outbound_signal"
+                }
+              ],
+              "variant": "first_touch"
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 6,
+            "phase": "memory_write",
+            "plan": "Persist the outcome so the next run on this account starts from it.",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "wrote": [
+                "touch"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          },
+          {
+            "index": 7,
+            "phase": "done",
+            "plan": "drafted (ok)",
+            "tool": null,
+            "args": null,
+            "ok": null,
+            "result": {
+              "status": "drafted",
+              "reason": "ok",
+              "checks": {
+                "ok": true,
+                "violations": [],
+                "claims_checked": 1,
+                "claims_supported": 1,
+                "claims_unsupported": 0,
+                "words": 60
+              },
+              "evidence_ids": [
+                "ms-blog-1"
+              ]
+            },
+            "error": null,
+            "latency_ms": 0.0,
+            "attempts": 1,
+            "tokens": 0,
+            "cost_usd": 0.0,
+            "memory_delta": []
+          }
+        ],
+        "totals": {
+          "steps": 7,
+          "tool_calls": 2,
+          "tool_errors": 0,
+          "tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms_total": 0.03,
+          "latency_ms_p50": 0.01,
+          "latency_ms_p95": 0.02
+        }
+      }
+    }
+  ]
+}

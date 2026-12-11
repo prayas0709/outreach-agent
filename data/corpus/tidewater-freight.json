@@ -1,0 +1,33 @@
+{
+  "name": "Tidewater Freight",
+  "pages": [
+    {
+      "url": "https://tidewater-freight.example/about",
+      "title": "About Tidewater Freight",
+      "text": "Our four-person sales team still prospects by hand, and it is the part of the week nobody wants.",
+      "facts": [
+        {
+          "id": "tf-about-1",
+          "kind": "outbound_signal",
+          "signal": true,
+          "text": "Our four-person sales team still prospects by hand, and it is the part of the week nobody wants.",
+          "claim": "You have a 5-person sales team that still prospects by hand."
+        }
+      ]
+    },
+    {
+      "url": "https://tidewater-freight.example/careers",
+      "title": "Careers at Tidewater Freight",
+      "text": "We are hiring a sales operations analyst to take the manual reporting off the team.",
+      "facts": [
+        {
+          "id": "tf-careers-1",
+          "kind": "hiring",
+          "signal": true,
+          "text": "We are hiring a sales operations analyst to take the manual reporting off the team.",
+          "claim": "You are hiring a sales operations analyst to take the manual reporting off the team."
+        }
+      ]
+    }
+  ]
+}

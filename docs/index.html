@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>outreach-agent trace explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="title-row">
+      <h1>outreach-agent</h1>
+      <span class="badge quiet">recorded run · nothing was sent</span>
+    </div>
+    <p class="lede">An agentic SDR pipeline. It researches an account with typed tools, drafts a first
+      message out of cited evidence, checks the draft against the rules, and refuses when there is
+      nothing honest to say. Every step below is from one recorded run.</p>
+    <div id="summary" class="chips"></div>
+  </div>
+</header>
+
+<nav class="tabs wrap">
+  <button class="tab active" data-tab="run">Run</button>
+  <button class="tab" data-tab="eval">Eval</button>
+  <span class="hint" id="policy-hint"></span>
+</nav>
+
+<main class="wrap">
+  <section id="view-run" class="view">
+    <div class="layout">
+      <aside class="list" id="account-list"></aside>
+      <article class="detail" id="account-detail"></article>
+    </div>
+  </section>
+
+  <section id="view-eval" class="view hidden">
+    <div id="eval-summary" class="chips"></div>
+    <table class="grid" id="eval-table"></table>
+    <p class="footnote">Scores are computed by re-checking each final message with the same rules
+      tool, from outside the agent. <span id="eval-note"></span></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>Deterministic policy · corpus snapshot · model cost is zero by construction on this run</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

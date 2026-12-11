@@ -1,0 +1,12 @@
+{"id": "acct-001", "name": "Northwind Logistics", "contact_name": "Dana Whitfield", "contact_title": "VP Sales", "segment": "freight", "notes": "Met at a logistics meetup, no prior contact."}
+{"id": "acct-002", "name": "Kestrel Health", "contact_name": "Priya Raman", "contact_title": "Head of Growth", "segment": "healthtech", "notes": "Inbound demo request last month, went quiet."}
+{"id": "acct-003", "name": "Lumen Analytics", "contact_name": "Marco Silva", "contact_title": "Founder", "segment": "analytics", "notes": "Writes publicly about outbound experiments."}
+{"id": "acct-004", "name": "Basalt Retail", "contact_name": "Alicia Gomez", "contact_title": "COO", "segment": "retail", "notes": "Referred by a customer, no research done yet."}
+{"id": "acct-005", "name": "Tidewater Freight", "contact_name": "Owen Baptiste", "contact_title": "Sales Director", "segment": "freight", "notes": "Same segment as Northwind."}
+{"id": "acct-006", "name": "Redwood Legal", "contact_name": "Sarah Kim", "contact_title": "Managing Partner", "segment": "legal", "notes": "Cold list."}
+{"id": "acct-007", "name": "Solace Payments", "contact_name": "Tomas Ruiz", "contact_title": "CRO", "segment": "fintech", "notes": "Hiring across GTM."}
+{"id": "acct-008", "name": "Ironwood Manufacturing", "contact_name": "Grace Okafor", "contact_title": "Marketing Lead", "segment": "manufacturing", "notes": "Published a postmortem on cold email."}
+{"id": "acct-009", "name": "Palisade Security", "contact_name": "Ravi Menon", "contact_title": "VP Revenue", "segment": "security", "notes": "Growing the AE team fast."}
+{"id": "acct-010", "name": "Juniper Foods", "contact_name": "Hannah Lee", "contact_title": "Founder", "segment": "cpg", "notes": "Warm intro promised by a friend, no details."}
+{"id": "acct-011", "name": "Cobalt Fabrication", "contact_name": "Derek Fowler", "contact_title": "Owner", "segment": "industrial", "notes": "Quotes jobs manually."}
+{"id": "acct-012", "name": "Marlow Studios", "contact_name": "Ines Duarte", "contact_title": "Partner", "segment": "agency", "notes": "Small team, founder-led sales."}

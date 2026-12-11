@@ -1,0 +1,456 @@
+{
+  "summary": {
+    "accounts": 12,
+    "drafted": 9,
+    "refused": 3,
+    "decision_accuracy": 1.0,
+    "tool_recall": 1.0,
+    "tool_precision": 1.0,
+    "claims_in_drafts": 12,
+    "claims_unsupported": 0,
+    "factuality": 1.0,
+    "forbidden_claims_in_drafts": 0,
+    "rule_violations_in_drafts": 0,
+    "tool_calls": 27,
+    "tool_errors": 2,
+    "tokens": 0,
+    "cost_usd": 0.0,
+    "latency_ms_p50": 0.02,
+    "latency_ms_p95": 0.04
+  },
+  "rows": [
+    {
+      "account_id": "acct-001",
+      "company": "Northwind Logistics",
+      "status": "drafted",
+      "reason": "ok",
+      "should_draft": true,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company",
+        "fetch_page",
+        "fetch_page"
+      ],
+      "expected_tools": [
+        "fetch_page",
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 8,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.11,
+        "latency_ms_p50": 0.02,
+        "latency_ms_p95": 0.07
+      },
+      "message": "Hi Dana,\n\nYou are hiring three account executives to build out the outbound motion in the Midwest.\n\nYour sales team of six covers Illinois, Wisconsin and Minnesota.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file."
+    },
+    {
+      "account_id": "acct-002",
+      "company": "Kestrel Health",
+      "status": "drafted",
+      "reason": "ok",
+      "should_draft": true,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company",
+        "fetch_page",
+        "fetch_page"
+      ],
+      "expected_tools": [
+        "fetch_page",
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 8,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.06,
+        "latency_ms_p50": 0.02,
+        "latency_ms_p95": 0.03
+      },
+      "message": "Hi Priya,\n\nYou are building an outbound team from scratch this quarter, starting with two SDR hires.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file."
+    },
+    {
+      "account_id": "acct-003",
+      "company": "Lumen Analytics",
+      "status": "drafted",
+      "reason": "ok",
+      "should_draft": true,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company",
+        "fetch_page"
+      ],
+      "expected_tools": [
+        "fetch_page",
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 7,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.03,
+        "latency_ms_p50": 0.01,
+        "latency_ms_p95": 0.02
+      },
+      "message": "Hi Marco,\n\nYou ran 40 outbound experiments last quarter and kept the two that worked.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file."
+    },
+    {
+      "account_id": "acct-004",
+      "company": "Basalt Retail",
+      "status": "refused",
+      "reason": "evidence_unavailable",
+      "should_draft": false,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company"
+      ],
+      "expected_tools": [
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 0,
+        "supported": 0,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 6,
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.03,
+        "latency_ms_p50": 0.03,
+        "latency_ms_p95": 0.03
+      },
+      "message": ""
+    },
+    {
+      "account_id": "acct-005",
+      "company": "Tidewater Freight",
+      "status": "drafted",
+      "reason": "ok",
+      "should_draft": true,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company",
+        "fetch_page",
+        "fetch_page"
+      ],
+      "expected_tools": [
+        "fetch_page",
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 9,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.07,
+        "latency_ms_p50": 0.02,
+        "latency_ms_p95": 0.04
+      },
+      "message": "Hi Owen,\n\nYou are hiring a sales operations analyst to take the manual reporting off the team.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file."
+    },
+    {
+      "account_id": "acct-006",
+      "company": "Redwood Legal",
+      "status": "refused",
+      "reason": "no_signal",
+      "should_draft": false,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company",
+        "fetch_page"
+      ],
+      "expected_tools": [
+        "fetch_page",
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 0,
+        "supported": 0,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 7,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.03,
+        "latency_ms_p50": 0.01,
+        "latency_ms_p95": 0.02
+      },
+      "message": ""
+    },
+    {
+      "account_id": "acct-007",
+      "company": "Solace Payments",
+      "status": "drafted",
+      "reason": "ok",
+      "should_draft": true,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company",
+        "fetch_page",
+        "fetch_page"
+      ],
+      "expected_tools": [
+        "fetch_page",
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 8,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.05,
+        "latency_ms_p50": 0.02,
+        "latency_ms_p95": 0.02
+      },
+      "message": "Hi Tomas,\n\nYou are hiring a sales engineer to sit with the outbound team.\n\nYour reps log every call by hand because the CRM integration never shipped.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file."
+    },
+    {
+      "account_id": "acct-008",
+      "company": "Ironwood Manufacturing",
+      "status": "drafted",
+      "reason": "ok",
+      "should_draft": true,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company",
+        "fetch_page"
+      ],
+      "expected_tools": [
+        "fetch_page",
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 7,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.03,
+        "latency_ms_p50": 0.01,
+        "latency_ms_p95": 0.02
+      },
+      "message": "Hi Grace,\n\nYou tried cold email for two quarters and got four meetings from 900 sends.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file."
+    },
+    {
+      "account_id": "acct-009",
+      "company": "Palisade Security",
+      "status": "drafted",
+      "reason": "ok",
+      "should_draft": true,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company",
+        "fetch_page",
+        "fetch_page"
+      ],
+      "expected_tools": [
+        "fetch_page",
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 8,
+        "tool_calls": 3,
+        "tool_errors": 0,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.06,
+        "latency_ms_p50": 0.02,
+        "latency_ms_p95": 0.03
+      },
+      "message": "Hi Ravi,\n\nYou doubled account executive headcount to 12 in nine months.\n\nYou are hiring a revenue operations lead to own the outbound stack.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file."
+    },
+    {
+      "account_id": "acct-010",
+      "company": "Juniper Foods",
+      "status": "refused",
+      "reason": "evidence_unavailable",
+      "should_draft": false,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company"
+      ],
+      "expected_tools": [
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 0,
+        "supported": 0,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 6,
+        "tool_calls": 1,
+        "tool_errors": 1,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.02,
+        "latency_ms_p50": 0.02,
+        "latency_ms_p95": 0.02
+      },
+      "message": ""
+    },
+    {
+      "account_id": "acct-011",
+      "company": "Cobalt Fabrication",
+      "status": "drafted",
+      "reason": "ok",
+      "should_draft": true,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company",
+        "fetch_page"
+      ],
+      "expected_tools": [
+        "fetch_page",
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 7,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.03,
+        "latency_ms_p50": 0.01,
+        "latency_ms_p95": 0.02
+      },
+      "message": "Hi Derek,\n\nCobalt Fabrication quotes every job by email and tracks it in a spreadsheet.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file."
+    },
+    {
+      "account_id": "acct-012",
+      "company": "Marlow Studios",
+      "status": "drafted",
+      "reason": "ok",
+      "should_draft": true,
+      "decision_ok": true,
+      "tools_used": [
+        "search_company",
+        "fetch_page"
+      ],
+      "expected_tools": [
+        "fetch_page",
+        "search_company"
+      ],
+      "tools_missing": [],
+      "tools_extra": [],
+      "facts": {
+        "claims": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "forbidden_hits": [],
+        "violations": []
+      },
+      "totals": {
+        "steps": 7,
+        "tool_calls": 2,
+        "tool_errors": 0,
+        "tokens": 0,
+        "cost_usd": 0.0,
+        "latency_ms_total": 0.03,
+        "latency_ms_p50": 0.01,
+        "latency_ms_p95": 0.02
+      },
+      "message": "Hi Ines,\n\nYour two founders still run all outbound between client work.\n\nThat is usually the point where outbound is done by hand and the team feels it. If it is on your list this quarter, I can send over the two or three things I would try first, no call needed.\n\nreply 'no thanks' and I'll close the file."
+    }
+  ]
+}

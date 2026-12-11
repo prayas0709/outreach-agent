@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/memory/
+data/memory-eval/
+.venv/

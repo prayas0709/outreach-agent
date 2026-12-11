@@ -1,0 +1,37 @@
+{
+  "name": "Palisade Security",
+  "pages": [
+    {
+      "url": "https://palisade-security.example/about",
+      "title": "Palisade Security",
+      "text": "Palisade Security doubled its account executive headcount to 12 in nine months.",
+      "facts": [
+        {
+          "id": "ps-about-1",
+          "kind": "growth",
+          "signal": true,
+          "text": "Palisade Security doubled its account executive headcount to 12 in nine months.",
+          "claim": "You doubled account executive headcount to 12 in nine months."
+        }
+      ]
+    },
+    {
+      "url": "https://palisade-security.example/careers",
+      "title": "Careers at Palisade Security",
+      "text": "We are hiring a revenue operations lead to own the outbound stack.",
+      "facts": [
+        {
+          "id": "ps-careers-1",
+          "kind": "hiring",
+          "signal": true,
+          "text": "We are hiring a revenue operations lead to own the outbound stack.",
+          "claim": "You are hiring a revenue operations lead to own the outbound stack."
+        }
+      ],
+      "simulate": {
+        "fail_first_attempt": true,
+        "status": 503
+      }
+    }
+  ]
+}

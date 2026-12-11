@@ -1,0 +1,33 @@
+{
+  "name": "Kestrel Health",
+  "pages": [
+    {
+      "url": "https://kestrel-health.example/about",
+      "title": "Kestrel Health",
+      "text": "Kestrel Health sells scheduling software to independent clinics in the US and Canada.",
+      "facts": [
+        {
+          "id": "kh-about-1",
+          "kind": "context",
+          "signal": false,
+          "text": "Kestrel Health sells scheduling software to independent clinics in the US and Canada.",
+          "claim": "Kestrel Health sells scheduling software to independent clinics."
+        }
+      ]
+    },
+    {
+      "url": "https://kestrel-health.example/careers",
+      "title": "Careers at Kestrel Health",
+      "text": "We are building an outbound team from scratch this quarter, starting with two SDR hires.",
+      "facts": [
+        {
+          "id": "kh-careers-1",
+          "kind": "hiring",
+          "signal": true,
+          "text": "We are building an outbound team from scratch this quarter, starting with two SDR hires.",
+          "claim": "You are building an outbound team from scratch this quarter, starting with two SDR hires."
+        }
+      ]
+    }
+  ]
+}

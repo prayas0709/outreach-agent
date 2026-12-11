@@ -1,0 +1,19 @@
+{
+  "name": "Cobalt Fabrication",
+  "pages": [
+    {
+      "url": "https://cobalt-fabrication.example/about",
+      "title": "Cobalt Fabrication",
+      "text": "Cobalt Fabrication quotes every job by email and tracks it in a spreadsheet.",
+      "facts": [
+        {
+          "id": "cf-about-1",
+          "kind": "outbound_signal",
+          "signal": true,
+          "text": "Cobalt Fabrication quotes every job by email and tracks it in a spreadsheet.",
+          "claim": "Cobalt Fabrication quotes every job by email and tracks it in a spreadsheet."
+        }
+      ]
+    }
+  ]
+}

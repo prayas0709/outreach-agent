@@ -1,0 +1,19 @@
+{
+  "name": "Redwood Legal",
+  "pages": [
+    {
+      "url": "https://redwood-legal.example/about",
+      "title": "Redwood Legal",
+      "text": "Redwood Legal is a commercial litigation firm with offices in Denver and Salt Lake City.",
+      "facts": [
+        {
+          "id": "rl-about-1",
+          "kind": "context",
+          "signal": false,
+          "text": "Redwood Legal is a commercial litigation firm with offices in Denver and Salt Lake City.",
+          "claim": "Redwood Legal is a commercial litigation firm with offices in Denver and Salt Lake City."
+        }
+      ]
+    }
+  ]
+}

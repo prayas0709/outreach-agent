@@ -1,0 +1,19 @@
+{
+  "name": "Marlow Studios",
+  "pages": [
+    {
+      "url": "https://marlow-studios.example/blog/outbound",
+      "title": "How we handle outbound",
+      "text": "Our two founders still run all outbound between client work.",
+      "facts": [
+        {
+          "id": "ms-blog-1",
+          "kind": "outbound_signal",
+          "signal": true,
+          "text": "Our two founders still run all outbound between client work.",
+          "claim": "Your two founders still run all outbound between client work."
+        }
+      ]
+    }
+  ]
+}

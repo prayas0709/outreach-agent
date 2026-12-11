@@ -1,0 +1,40 @@
+{
+  "name": "Northwind Logistics",
+  "pages": [
+    {
+      "url": "https://northwind-logistics.example/about",
+      "title": "About Northwind Logistics",
+      "text": "Northwind Logistics runs freight brokerage across the upper Midwest with 240 employees. We move full truckload and intermodal freight for manufacturers and food distributors.",
+      "facts": [
+        {
+          "id": "nw-about-1",
+          "kind": "context",
+          "signal": false,
+          "text": "Northwind Logistics runs freight brokerage across the upper Midwest with 240 employees.",
+          "claim": "Northwind Logistics runs freight brokerage across the upper Midwest with 240 employees."
+        }
+      ]
+    },
+    {
+      "url": "https://northwind-logistics.example/careers",
+      "title": "Careers at Northwind Logistics",
+      "text": "We are hiring three account executives to build out our outbound motion in the Midwest. Our sales team of six covers Illinois, Wisconsin and Minnesota.",
+      "facts": [
+        {
+          "id": "nw-careers-1",
+          "kind": "hiring",
+          "signal": true,
+          "text": "We are hiring three account executives to build out our outbound motion in the Midwest.",
+          "claim": "You are hiring three account executives to build out the outbound motion in the Midwest."
+        },
+        {
+          "id": "nw-careers-2",
+          "kind": "team",
+          "signal": true,
+          "text": "Our sales team of six covers Illinois, Wisconsin and Minnesota.",
+          "claim": "Your sales team of six covers Illinois, Wisconsin and Minnesota."
+        }
+      ]
+    }
+  ]
+}

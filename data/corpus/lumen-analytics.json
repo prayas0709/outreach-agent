@@ -1,0 +1,19 @@
+{
+  "name": "Lumen Analytics",
+  "pages": [
+    {
+      "url": "https://lumen-analytics.example/blog/outbound-experiments",
+      "title": "What 40 outbound experiments taught us",
+      "text": "Last quarter we ran 40 outbound experiments and kept the two that worked. Most of them died on the first line of the message.",
+      "facts": [
+        {
+          "id": "la-blog-1",
+          "kind": "experiment",
+          "signal": true,
+          "text": "Last quarter we ran 40 outbound experiments and kept the two that worked.",
+          "claim": "You ran 40 outbound experiments last quarter and kept the two that worked."
+        }
+      ]
+    }
+  ]
+}

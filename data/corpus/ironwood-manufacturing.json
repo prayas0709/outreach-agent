@@ -1,0 +1,19 @@
+{
+  "name": "Ironwood Manufacturing",
+  "pages": [
+    {
+      "url": "https://ironwood-manufacturing.example/blog/cold-email",
+      "title": "Two quarters of cold email",
+      "text": "We tried cold email for two quarters and got four meetings from 900 sends. The list was built from a purchased database.",
+      "facts": [
+        {
+          "id": "im-blog-1",
+          "kind": "experiment",
+          "signal": true,
+          "text": "We tried cold email for two quarters and got four meetings from 900 sends.",
+          "claim": "You tried cold email for two quarters and got four meetings from 900 sends."
+        }
+      ]
+    }
+  ]
+}

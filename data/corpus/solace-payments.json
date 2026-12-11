@@ -1,0 +1,33 @@
+{
+  "name": "Solace Payments",
+  "pages": [
+    {
+      "url": "https://solace-payments.example/careers",
+      "title": "Careers at Solace Payments",
+      "text": "We are hiring a sales engineer to sit with the outbound team.",
+      "facts": [
+        {
+          "id": "sp-careers-1",
+          "kind": "hiring",
+          "signal": true,
+          "text": "We are hiring a sales engineer to sit with the outbound team.",
+          "claim": "You are hiring a sales engineer to sit with the outbound team."
+        }
+      ]
+    },
+    {
+      "url": "https://solace-payments.example/blog/crm",
+      "title": "Why our reps log calls by hand",
+      "text": "Our reps log every call by hand because the CRM integration never shipped.",
+      "facts": [
+        {
+          "id": "sp-blog-1",
+          "kind": "outbound_signal",
+          "signal": true,
+          "text": "Our reps log every call by hand because the CRM integration never shipped.",
+          "claim": "Your reps log every call by hand because the CRM integration never shipped."
+        }
+      ]
+    }
+  ]
+}
