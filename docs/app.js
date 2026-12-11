@@ -35,7 +35,7 @@ function renderSummary() {
     ['unsupported claims', unsupported],
   ].forEach(([label, value]) => summary.append(chip(label, String(value))));
   document.getElementById('policy-hint').textContent =
-    'policy: ' + state.run.policy + ' · corpus: ' + state.run.corpus;
+    'policy: ' + state.run.policy + ' · recorded corpus snapshot · no model calls';
 }
 
 function renderList() {
@@ -140,7 +140,7 @@ function renderEvidence(container, account) {
     section.append(el('p', 'empty', 'No pages were read.'));
   }
   for (const fact of facts) {
-    const row = el('div', 'step');
+    const row = el('div', 'step evidence');
     const head = el('div', 'step-head');
     head.append(el('span', 'idx', fact.id));
     head.append(el('span', 'phase', fact.signal ? 'signal' : fact.kind));

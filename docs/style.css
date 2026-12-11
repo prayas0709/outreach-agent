@@ -51,8 +51,10 @@ h1 { font-size: 30px; margin: 0; letter-spacing: -0.02em; }
 .detail .sub { color: var(--muted); margin: 0 0 18px; }
 .section { margin-top: 26px; }
 .section h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
+.step.evidence .step-head { grid-template-columns: 132px 86px 1fr auto; }
+.step.evidence .idx { font-size: 12px; word-break: break-all; }
 .step { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: #fbfcfe; }
-.step-head { display: grid; grid-template-columns: 34px 110px 1fr auto; gap: 10px; align-items: baseline;
+.step-head { display: grid; grid-template-columns: 40px 110px 1fr auto; gap: 10px; align-items: baseline;
   padding: 10px 12px; cursor: pointer; }
 .step-head .idx { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
 .phase { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
